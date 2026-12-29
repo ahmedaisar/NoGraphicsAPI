@@ -93,6 +93,9 @@ int main()
         printf("  Vulkan API: %u.%u.%u\n", VK_API_VERSION_MAJOR(properties.apiVersion),
                VK_API_VERSION_MINOR(properties.apiVersion), VK_API_VERSION_PATCH(properties.apiVersion));
         printf("  driver version: 0x%08x\n", properties.driverVersion);
+        printf("  computeShader: %s\n", features.computeShader ? "yes" : "no");
+        printf("  shaderInt16: %s, shaderInt64: %s, shaderFloat64: %s\n", features.shaderInt16 ? "yes" : "no",
+               features.shaderInt64 ? "yes" : "no", features.shaderFloat64 ? "yes" : "no");
         printf("  max compute workgroup invocations: %u\n", properties.limits.maxComputeWorkGroupInvocations);
 
         uint32 queue_count = 0;
@@ -101,7 +104,10 @@ int main()
         if (queue_count > 32)
             queue_count = 32;
         vkGetPhysicalDeviceQueueFamilyProperties(devices[i], &queue_count, queues);
-        printf("  queue families: %u\n", queue_count);
+        bool has_compute_queue = false;
+        for (uint32 q = 0; q < queue_count; ++q)
+            has_compute_queue |= (queues[q].queueFlags & VK_QUEUE_COMPUTE_BIT) != 0;
+        printf("  queue families: %u; compute queue: %s\n", queue_count, has_compute_queue ? "yes" : "no");
         for (uint32 q = 0; q < queue_count; ++q)
             printf("    [%u] flags=0x%x queues=%u timestampBits=%u%s\n", q, queues[q].queueFlags,
                    queues[q].queueCount, queues[q].timestampValidBits,
