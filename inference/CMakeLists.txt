@@ -1,0 +1,3 @@
+add_executable(inference_vulkan_probe vulkan_probe.cpp)
+NoGraphicsAPI_disable_exceptions(inference_vulkan_probe)
+target_link_libraries(inference_vulkan_probe PRIVATE NoGraphicsAPI::NoGraphicsAPI Vulkan::Vulkan)
