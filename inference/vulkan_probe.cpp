@@ -2,6 +2,7 @@
 #include <vulkan/vulkan.h>
 
 #include <stdio.h>
+#include <string.h>
 
 static bool has_extension(VkPhysicalDevice device, const char* name)
 {
@@ -121,15 +122,15 @@ int main()
                    (memory.memoryTypes[t].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) ? " coherent" : "");
 
         printf("  relevant extensions:\n");
-        print_extension(devices[i], VK_EXT_MESH_SHADER_EXTENSION_NAME);
-        print_extension(devices[i], VK_EXT_DESCRIPTOR_BUFFER_EXTENSION_NAME);
-        print_extension(devices[i], VK_EXT_DESCRIPTOR_HEAP_EXTENSION_NAME);
-        print_extension(devices[i], VK_KHR_SHADER_UNTYPED_POINTERS_EXTENSION_NAME);
-        print_extension(devices[i], VK_KHR_BUFFER_DEVICE_ADDRESS_EXTENSION_NAME);
-        print_extension(devices[i], VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME);
-        print_extension(devices[i], VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME);
-        print_extension(devices[i], VK_KHR_16BIT_STORAGE_EXTENSION_NAME);
-        print_extension(devices[i], VK_KHR_SHADER_FLOAT16_INT8_EXTENSION_NAME);
+        print_extension(devices[i], "VK_EXT_mesh_shader");
+        print_extension(devices[i], "VK_EXT_descriptor_buffer");
+        print_extension(devices[i], "VK_EXT_descriptor_heap");
+        print_extension(devices[i], "VK_KHR_shader_untyped_pointers");
+        print_extension(devices[i], "VK_KHR_buffer_device_address");
+        print_extension(devices[i], "VK_KHR_timeline_semaphore");
+        print_extension(devices[i], "VK_KHR_synchronization2");
+        print_extension(devices[i], "VK_KHR_16bit_storage");
+        print_extension(devices[i], "VK_KHR_shader_float16_int8");
     }
 
     vkDestroyInstance(instance, nullptr);
