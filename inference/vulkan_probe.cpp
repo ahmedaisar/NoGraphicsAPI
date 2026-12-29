@@ -81,8 +81,10 @@ int main()
     for (uint32 i = 0; i < device_count; ++i)
     {
         VkPhysicalDeviceProperties properties{};
+        VkPhysicalDeviceFeatures features{};
         VkPhysicalDeviceMemoryProperties memory{};
         vkGetPhysicalDeviceProperties(devices[i], &properties);
+        vkGetPhysicalDeviceFeatures(devices[i], &features);
         vkGetPhysicalDeviceMemoryProperties(devices[i], &memory);
 
         printf("\n[device %u] %s\n", i, properties.deviceName);
