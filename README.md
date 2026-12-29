@@ -262,6 +262,7 @@ The executables are under `build-msvc/examples/<example>/Release` when using the
 
 ## Documentation
 
+- [LLM inference development roadmap](docs/llm-inference/ROADMAP.md)
 - [Comparison with *No Graphics API*](docs/no-graphics-api-comparison.md)
 - [Vulkan implementation](docs/vulkan-support.md)
 - [Metal implementation](docs/metal-support.md)
