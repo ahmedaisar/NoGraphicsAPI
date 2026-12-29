@@ -14,6 +14,7 @@ include(CMakePackageConfigHelpers)
 
 option(NOGRAPHICSAPI_BUILD_EXAMPLES "Build NoGraphicsAPI examples" OFF)
 option(NOGRAPHICSAPI_BUILD_TESTS "Build NoGraphicsAPI tests" OFF)
+option(NOGRAPHICSAPI_BUILD_INFERENCE_TOOLS "Build inference development tools" OFF)
 
 # CMake adds /EHsc to MSVC's default flags. Remove it before adding the explicit
 # no-exceptions mode below so cl.exe does not report an option-override warning.
@@ -98,6 +99,13 @@ endif()
 
 if(NOGRAPHICSAPI_BUILD_EXAMPLES)
     add_subdirectory(examples)
+endif()
+
+if(NOGRAPHICSAPI_BUILD_INFERENCE_TOOLS)
+    if(APPLE)
+        message(FATAL_ERROR "Inference development tools currently require the Vulkan backend")
+    endif()
+    add_subdirectory(inference)
 endif()
 
 if(NOGRAPHICSAPI_BUILD_TESTS)
