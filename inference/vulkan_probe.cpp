@@ -81,10 +81,8 @@ int main()
     for (uint32 i = 0; i < device_count; ++i)
     {
         VkPhysicalDeviceProperties properties{};
-        VkPhysicalDeviceFeatures features{};
         VkPhysicalDeviceMemoryProperties memory{};
         vkGetPhysicalDeviceProperties(devices[i], &properties);
-        vkGetPhysicalDeviceFeatures(devices[i], &features);
         vkGetPhysicalDeviceMemoryProperties(devices[i], &memory);
 
         printf("\n[device %u] %s\n", i, properties.deviceName);
@@ -93,8 +91,7 @@ int main()
         printf("  Vulkan API: %u.%u.%u\n", VK_API_VERSION_MAJOR(properties.apiVersion),
                VK_API_VERSION_MINOR(properties.apiVersion), VK_API_VERSION_PATCH(properties.apiVersion));
         printf("  driver version: 0x%08x\n", properties.driverVersion);
-        printf("  compute shader: %s\n", features.shaderStorageImageExtendedFormats || properties.limits.maxComputeWorkGroupInvocations
-               ? "device exposes compute limits" : "unknown");
+        printf("  max compute workgroup invocations: %u\n", properties.limits.maxComputeWorkGroupInvocations);
 
         uint32 queue_count = 0;
         vkGetPhysicalDeviceQueueFamilyProperties(devices[i], &queue_count, nullptr);
